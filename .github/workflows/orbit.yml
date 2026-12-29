@@ -1,0 +1,47 @@
+name: Grow my constellation
+
+on:
+  push:
+    branches: [main, master]
+    paths: ['.github/workflows/orbit.yml'] # Redraw as soon as you change your style.
+  schedule:
+    - cron: '23 3 * * *' # And once a day; GitHub may start it a few hours late.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: git-orbit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  orbit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: mowhry/git-orbit@master
+        with:
+          username: ${{ github.repository_owner }}
+          output-dir: output
+          # ---- Your style ----
+          # Change it here: https://mowhry.github.io/git-orbit/#user=mowhry&preset=classic&body=black-hole&satellites=astronaut&colors=mono&sky=galaxy
+          preset: classic
+          body: black-hole
+          satellites: astronaut
+          colors: mono
+          sky: galaxy
+      - name: Save the constellation
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- output/orbit.svg output/orbit-static.svg output/.orbit-state
+          if ! git diff --cached --quiet; then
+            git commit -m 'chore: grow my constellation'
+            git pull --rebase # You may have edited your README in the meantime.
+            git push
+          fi

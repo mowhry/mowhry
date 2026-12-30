@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.ref_name }}
       - uses: mowhry/git-orbit@v1
@@ -28,12 +28,13 @@ jobs:
           username: ${{ github.repository_owner }}
           output-dir: output
           # ---- Your style ----
-          # Change it here: https://mowhry.github.io/git-orbit/#user=mowhry&preset=classic&body=black-hole&satellites=astronaut&colors=mono&sky=galaxy
+          # Change it here: https://mowhry.github.io/git-orbit/#user=mowhry&preset=classic&body=black-hole&satellites=rocket&colors=neon&sky=meteors&orbits=none
           preset: classic
           body: black-hole
-          satellites: astronaut
-          colors: mono
-          sky: galaxy
+          satellites: rocket
+          colors: neon
+          sky: meteors
+          orbits: none
       - name: Save the constellation
         shell: bash
         run: |
